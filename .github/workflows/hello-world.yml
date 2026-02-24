@@ -2,10 +2,20 @@ name: Output Environment Variable
 
 on:
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to run in'
+        required: true
+        default: 'ms-dw-qa'
+        type: choice
+        options:
+          - ms-dw-qa
+          - ms-dw-prod
 
 jobs:
   output-env:
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
 
     steps:
       - name: Checkout repository
