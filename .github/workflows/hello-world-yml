@@ -1,0 +1,15 @@
+name: Output Environment Variable
+
+on:
+  workflow_dispatch:
+
+jobs:
+  output-env:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Output environment variable
+        run: echo "The value of TEST_ENV is ${{ env.TEST_ENV }}"
