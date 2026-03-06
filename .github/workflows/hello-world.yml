@@ -13,9 +13,21 @@ on:
           - ms-dw-prod
 
 jobs:
-  output-env:
+  resolve-env:
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment }}
+    outputs:
+      environment: ${{ steps.parse.outputs.environment }}
+
+    steps:
+      - id: parse
+        run: |
+          PREFIX=$(echo "${{ github.event.inputs.environment }}" | cut -d '-' -f1)
+          echo "environment=${PREFIX}-foundation" >> $GITHUB_OUTPUT
+
+  output-env:
+    needs: resolve-env
+    runs-on: ubuntu-latest
+    environment: ${{ needs.resolve-env.outputs.environment }}
 
     steps:
       - name: Checkout repository
